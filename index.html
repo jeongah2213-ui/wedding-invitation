@@ -4,14 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>서종민 ♥ 류정아 모바일 청첩장</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <meta property="og:title" content="서종민 ♥ 류정아 결혼합니다">
 <meta property="og:description" content="2027년 2월 27일 (토) 오후 3시 30분 · 더누벨 컨벤션 3층 가드니아홀">
 <meta property="og:image" content="https://jeongah2213-ui.github.io/wedding-invitation/assets/og-envelope.jpg?v=3">
 <meta property="og:image:width" content="736">
 <meta property="og:image:height" content="981">
 <meta property="og:type" content="website">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;500&display=swap">
 <style>
   @font-face {
     font-family: 'Instrument Serif';
@@ -53,6 +52,14 @@
     font-display: swap;
   }
 
+  @font-face {
+    font-family: 'Hahmlet';
+    src: url('fonts/Hahmlet.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+  }
+
   :root {
     --bg-brown: #3D3026;
     --bg-fold: #F7F2E5;
@@ -84,12 +91,12 @@
     scroll-behavior: smooth;
   }
 
-  /* Scroll Reveal Animation */
+  /* Scroll Reveal Animation — ultra smooth */
   .reveal {
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(14px);
+    transition: opacity 1.45s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 1.45s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: opacity, transform;
   }
 
@@ -156,6 +163,7 @@
 
   /* 1. 첫 번째 화면: 2번 화면(Jongmin & Jeongah) 한 줄씩 천천히 부드럽게 페이드인 */
   .hero-intro {
+    position: relative;
     width: 100%;
     min-height: 100vh;
     min-height: 100svh;
@@ -163,7 +171,21 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 40px 24px;
+    padding: 24px;
+  }
+
+  .hero-top-label {
+    text-align: center;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    color: var(--cream-soft);
+    text-transform: uppercase;
+    margin-bottom: 26px;
+    opacity: 0;
+    transform: translateY(6px);
+    animation: fadeUpSlow 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
   }
 
   .hero-lettering-stack {
@@ -206,15 +228,26 @@
     line-height: 0;
   }
 
+  .cover1-wrap .cover-img {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 7%, black 93%, transparent 100%);
+  }
+
   .cover-img {
     width: 100%;
     height: auto;
     display: block;
   }
 
-  /* 2-2. 액자 다음 여백 + All my tomorrows, With you + INVITATION */
+  /* 2-2. 액자 다음: All my tomorrows ~ INVITATION 한 화면 꽉 차게 */
   .invitation-section {
-    padding: 104px 28px 64px;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 64px 28px;
     text-align: center;
   }
 
@@ -243,10 +276,10 @@
   }
 
   .invite-label {
-    font-family: 'Courier Prime', monospace;
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 0.22em;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
     color: var(--cream-soft);
     text-transform: uppercase;
     margin-bottom: 24px;
@@ -261,54 +294,51 @@
     word-break: keep-all;
   }
 
-  /* Typewriter English Headings */
-  .serif-title {
-    font-family: 'Courier Prime', monospace;
-    font-weight: 400;
-    font-size: 25px;
-    letter-spacing: 0.04em;
-    line-height: 1.15;
-    color: var(--cream);
-  }
-
+  /* Editorial Serif Headings (All Bold) */
+  .serif-title,
   .serif-title-bold {
-    font-family: 'Courier Prime', monospace;
+    font-family: 'Cormorant Garamond', 'Instrument Serif', Georgia, serif;
     font-weight: 700;
-    font-size: 24px;
-    letter-spacing: 0.04em;
-    line-height: 1.15;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
     color: var(--cream);
   }
 
-  /* 3. Save the Date + D-day + Calendar (타자기 폰트 통일) */
+  /* 3. Save the Date + D-day + Calendar (한 화면 꽉 차게) */
   .date-section {
-    padding: 44px 24px 52px;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 24px;
     text-align: center;
   }
 
   .save-label {
-    font-family: 'Courier Prime', monospace;
-    font-size: 12px;
-    font-weight: 400;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
     letter-spacing: 0.2em;
     color: var(--cream-soft);
     text-transform: uppercase;
   }
 
   .dday-value {
-    font-family: 'Courier Prime', monospace;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 15px;
-    font-weight: 400;
+    font-weight: 500;
     color: var(--cream);
     margin-top: 6px;
-    letter-spacing: 0.14em;
+    letter-spacing: 0.16em;
   }
 
   .calendar-month-title {
-    font-family: 'Courier Prime', monospace;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 15px;
-    font-weight: 400;
-    letter-spacing: 0.14em;
+    font-weight: 500;
+    letter-spacing: 0.16em;
     color: var(--cream);
     margin: 28px 0 18px;
     text-transform: uppercase;
@@ -326,9 +356,10 @@
   }
 
   .cal-head {
-    font-family: 'Courier Prime', monospace;
-    font-size: 12px;
-    font-weight: 400;
+    font-family: 'Cormorant Garamond', 'Instrument Serif', Georgia, serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
     color: var(--cream-soft);
     padding-bottom: 6px;
   }
@@ -347,7 +378,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 13px;
+    font-family: 'Cormorant Garamond', 'Instrument Serif', Georgia, serif;
+    font-size: 16px;
+    font-weight: 500;
     color: var(--cream);
   }
 
@@ -373,16 +406,17 @@
     align-items: center;
     justify-content: center;
     color: #FFFFFF;
-    font-size: 11.5px;
-    font-weight: 600;
+    font-family: 'Cormorant Garamond', 'Instrument Serif', Georgia, serif;
+    font-size: 14px;
+    font-weight: 700;
     padding-bottom: 2px;
   }
 
   .date-caption {
     margin-top: 26px;
-    font-family: 'Courier Prime', monospace;
-    font-size: 12.5px;
-    font-weight: 400;
+    font-family: 'Cormorant Garamond', 'Instrument Serif', Georgia, serif;
+    font-size: 15px;
+    font-weight: 600;
     letter-spacing: 0.08em;
     color: var(--cream);
   }
@@ -423,10 +457,9 @@
   }
 
   .loc-label {
-    font-family: 'Courier Prime', monospace;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.14em;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
     color: var(--cream);
     text-transform: uppercase;
     margin-bottom: 12px;
@@ -437,9 +470,11 @@
   }
 
   .address-lines {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
     font-size: 13.5px;
+    font-weight: 300;
     line-height: 1.85;
-    color: var(--cream);
+    color: var(--cream-soft);
   }
 
   .map-text-links {
@@ -451,7 +486,7 @@
   }
 
   .map-text-links a {
-    color: var(--cream);
+    color: var(--cream-soft);
     text-decoration: none;
     padding: 4px 2px;
   }
@@ -480,15 +515,18 @@
   }
 
   .access-title {
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--cream);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--cream-soft);
     margin-bottom: 4px;
   }
 
   .access-detail {
-    font-size: 13px;
-    line-height: 1.75;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 1.85;
     color: var(--cream-soft);
   }
 
@@ -847,8 +885,8 @@
 
   .heart-count-badge {
     margin-top: 6px;
-    font-family: 'Courier Prime', monospace;
-    font-size: 14px;
+    font-size: 13.5px;
+    font-weight: 500;
     color: var(--cream);
     letter-spacing: 0.06em;
   }
@@ -860,10 +898,10 @@
   }
 
   .share-title {
-    font-family: 'Courier Prime', monospace;
-    font-size: 12px;
-    font-weight: 400;
-    letter-spacing: 0.2em;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
     color: var(--cream-soft);
     text-transform: uppercase;
     margin-bottom: 20px;
@@ -988,8 +1026,9 @@
 
 <main class="page-shell">
 
-  <!-- 1. 첫 번째 화면: 2번 화면(Jongmin & Jeongah) 한 줄씩 천천히 등장 -->
-  <section class="hero-intro" aria-label="Jongmin &amp; Jeongah February 27, 2027">
+  <!-- 1. 첫 번째 화면: 상단 The Wedding of + 2번 화면(Jongmin & Jeongah) 정중앙 배치 -->
+  <section class="hero-intro" aria-label="The Wedding of Jongmin &amp; Jeongah February 27, 2027">
+    <div class="hero-top-label">THE WEDDING OF</div>
     <div class="hero-lettering-stack">
       <img class="hero-line l1" src="assets/line1_jongmin.png" alt="Jongmin">
       <img class="hero-line l2" src="assets/line2_amp.png" alt="&amp;">
@@ -1174,8 +1213,8 @@
     {
       side: '신부 측 계좌번호',
       items: [
-        { role: '신부 류정아', bank: '은행명 입력', number: '000-0000-0000-00', holder: '류정아' },
-        { role: '혼주 박명숙', bank: '은행명 입력', number: '000-0000-0000-00', holder: '박명숙' }
+        { role: '신부 류정아', bank: '카카오', number: '3333-23-4784500', holder: '류정아' },
+        { role: '혼주 박명숙', bank: '농협', number: '302-9257-0249-21', holder: '박명숙' }
       ]
     }
   ];
@@ -1595,7 +1634,7 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.14, rootMargin: '0px 0px -36px 0px' });
+    }, { threshold: 0.05, rootMargin: '0px 0px -10px 0px' });
 
     els.forEach(el => io.observe(el));
   }
