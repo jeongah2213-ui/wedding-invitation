@@ -80,6 +80,11 @@
     padding: 0;
   }
 
+  html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
+  }
+
   html, body {
     min-height: 100%;
     background-color: #2A211A;
@@ -88,15 +93,26 @@
     letter-spacing: -0.01em;
     line-height: 1.7;
     -webkit-font-smoothing: antialiased;
-    scroll-behavior: smooth;
   }
 
-  /* Scroll Reveal Animation — ultra smooth */
+  .hero-intro,
+  .cover1-wrap,
+  .invitation-section,
+  .date-section,
+  .location-section,
+  .gift-section,
+  .guestbook-section,
+  .ending-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  /* Scroll Reveal Animation — ultra smooth, never gets stuck */
   .reveal {
     opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 1.45s cubic-bezier(0.16, 1, 0.3, 1),
-                transform 1.45s cubic-bezier(0.16, 1, 0.3, 1);
+    transform: translate3d(0, 14px, 0);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: opacity, transform;
   }
 
@@ -1622,21 +1638,31 @@
   }
 
   function setupScrollReveal() {
-    const els = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) {
-      els.forEach(el => el.classList.add('visible'));
-      return;
-    }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.05, rootMargin: '0px 0px -10px 0px' });
+    const els = Array.from(document.querySelectorAll('.reveal'));
+    let ticking = false;
 
-    els.forEach(el => io.observe(el));
+    function checkVisible() {
+      ticking = false;
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      for (const el of els) {
+        if (el.classList.contains('visible')) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= vh * 0.92) {
+          el.classList.add('visible');
+        }
+      }
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(checkVisible);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    checkVisible();
   }
 
   function setupHeartCounter() {
