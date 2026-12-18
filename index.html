@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>서종민 ♥ 류정아 모바일 청첩장</title>
+<meta property="og:title" content="서종민 ♥ 류정아 결혼합니다">
+<meta property="og:description" content="2027년 2월 27일 (토) 오후 3시 30분 · 더누벨 컨벤션 3층 가드니아홀">
+<meta property="og:url" content="https://jeongah2213-ui.github.io/wedding-invitation/">
+<meta property="og:image" content="https://jeongah2213-ui.github.io/wedding-invitation/assets/cover2.jpg">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;500&display=swap">
+<style>
+  @font-face {
+    font-family: 'Instrument Serif';
+    src: url('fonts/InstrumentSerif.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('fonts/CormorantGaramond.ttf') format('truetype');
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Alex Brush';
+    src: url('fonts/AlexBrush.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --bg-brown: #3D3026;
+    --bg-fold: #F7F2E5;
+    --burgundy: #721819;
+    --burgundy-dark: #5B1213;
+    --cream: #EFEAE0;
+    --cream-soft: #C8BEB0;
+    --ink-dark: #2A2521;
+    --ink-dark-soft: #665E56;
+    --line: rgba(239, 234, 224, 0.16);
+    --sat-blue: #86BBD8;
+    --sun-red: #E57A70;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    min-height: 100%;
+    background-color: #2A211A;
+    color: var(--cream);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    letter-spacing: -0.01em;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page-shell {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    background-color: var(--bg-brown);
+    background-image: url('assets/bg-brown.png');
+    background-size: 100% auto;
+    background-repeat: repeat-y;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.35);
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+  }
+
+  /* 1. 첫 번째 화면: 2번 화면(Jongmin & Jeongah) 한 줄씩 천천히 부드럽게 페이드인 */
+  .hero-intro {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+  }
+
+  .hero-lettering-stack {
+    width: 56%;
+    max-width: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-line {
+    width: 100%;
+    height: auto;
+    display: block;
+    opacity: 0;
+    transform: translateY(6px);
+    animation: fadeUpSlow 1.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .hero-line.l1 { animation-delay: 0.25s; }
+  .hero-line.l2 { animation-delay: 0.70s; margin-top: 8px; }
+  .hero-line.l3 { animation-delay: 1.15s; margin-top: 8px; }
+  .hero-line.l4 { animation-delay: 1.60s; margin-top: 16px; }
+  .hero-line.l5 { animation-delay: 2.00s; margin-top: 8px; }
+
+  @keyframes fadeUpSlow {
+    0% {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* 2. 두 번째 화면: 첨부된 1번 이미지 */
+  .cover1-wrap {
+    width: 100%;
+    line-height: 0;
+  }
+
+  .cover-img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* 2-2. 액자 다음 여백 + All my tomorrows, With you + INVITATION */
+  .invitation-section {
+    padding: 104px 28px 64px;
+    text-align: center;
+  }
+
+  .script-poem {
+    font-family: 'Alex Brush', 'Cormorant Garamond', cursive;
+    font-size: 37px;
+    font-weight: 400;
+    line-height: 1.24;
+    color: var(--cream);
+    letter-spacing: 0.01em;
+  }
+
+  .family-block {
+    margin: 54px 0 64px;
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 14.5px;
+    font-weight: 300;
+    line-height: 2.2;
+    color: var(--cream);
+  }
+
+  .family-block .rel {
+    font-size: 12px;
+    color: var(--cream-soft);
+    margin: 0 5px;
+  }
+
+  .invite-label {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    color: var(--cream-soft);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .invite-prose {
+    font-family: 'Hahmlet', 'Pretendard', serif;
+    font-size: 13.5px;
+    font-weight: 300;
+    line-height: 2.2;
+    color: var(--cream);
+    word-break: keep-all;
+    display: inline-block;
+    transform: skewX(-6deg);
+  }
+
+  /* Editorial Serif Headings */
+  .serif-title {
+    font-family: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    color: var(--cream);
+  }
+
+  .serif-title-bold {
+    font-family: 'Cormorant Garamond', 'Instrument Serif', Georgia, serif;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    color: var(--cream);
+  }
+
+  /* 3. Save the Date + D-day + Calendar (모두 Save the Date와 같은 폰트 + 작은 디데이) */
+  .date-section {
+    padding: 44px 24px 52px;
+    text-align: center;
+  }
+
+  .save-label {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--cream-soft);
+    text-transform: uppercase;
+  }
+
+  .dday-value {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--cream);
+    margin-top: 6px;
+    letter-spacing: 0.16em;
+  }
+
+  .calendar-month-title {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    color: var(--cream);
+    margin: 28px 0 18px;
+    text-transform: uppercase;
+  }
+
+  .calendar-grid {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    row-gap: 10px;
+    align-items: center;
+    justify-items: center;
+  }
+
+  .cal-head {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--cream-soft);
+    padding-bottom: 6px;
+  }
+
+  .cal-head.sun {
+    color: var(--sun-red);
+  }
+
+  .cal-head.sat {
+    color: var(--sat-blue);
+  }
+
+  .cal-cell {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: var(--cream);
+  }
+
+  .cal-heart-day {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .cal-heart-day svg {
+    width: 32px;
+    height: 32px;
+    display: block;
+  }
+
+  .cal-heart-num {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding-bottom: 2px;
+  }
+
+  .date-caption {
+    margin-top: 26px;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--cream);
+  }
+
+  .date-venue-sub {
+    margin-top: 4px;
+    font-size: 12.5px;
+    color: var(--cream-soft);
+  }
+
+  /* 4. Location */
+  .location-section {
+    padding: 36px 24px 48px;
+  }
+
+  .location-heading {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 24px;
+  }
+
+  .hairline {
+    width: 100%;
+    height: 1px;
+    background-color: var(--line);
+  }
+
+  .loc-block {
+    padding: 20px 0;
+    text-align: left;
+  }
+
+  .loc-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .loc-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--cream);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .loc-label-row .loc-label {
+    margin-bottom: 0;
+  }
+
+  .address-lines {
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: var(--cream);
+  }
+
+  .map-text-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--cream-soft);
+  }
+
+  .map-text-links a {
+    color: var(--cream);
+    text-decoration: none;
+    padding: 4px 2px;
+  }
+
+  .map-text-links a:active {
+    opacity: 0.65;
+  }
+
+  .map-embed-wrap {
+    width: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: #2C221B;
+  }
+
+  .map-embed-wrap iframe {
+    width: 100%;
+    height: 230px;
+    border: 0;
+    display: block;
+  }
+
+  .access-group + .access-group {
+    margin-top: 16px;
+  }
+
+  .access-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 4px;
+  }
+
+  .access-detail {
+    font-size: 13px;
+    line-height: 1.75;
+    color: var(--cream-soft);
+  }
+
+  /* 5. Gift */
+  .gift-section {
+    padding: 48px 24px;
+    text-align: center;
+  }
+
+  .gift-title {
+    font-size: 32px;
+  }
+
+  .gift-subtitle {
+    font-size: 13px;
+    color: var(--cream-soft);
+    margin-top: 4px;
+  }
+
+  .gift-desc {
+    margin: 18px auto 26px;
+    font-size: 13.5px;
+    line-height: 1.85;
+    color: var(--cream-soft);
+    word-break: keep-all;
+  }
+
+  .accordion-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .accordion-item {
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid rgba(239, 234, 224, 0.22);
+  }
+
+  .accordion-trigger {
+    width: 100%;
+    min-height: 48px;
+    padding: 0 18px;
+    background-color: #95A391;
+    color: #24211D;
+    border: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+  }
+
+  .accordion-trigger:active {
+    background-color: #849380;
+  }
+
+  .accordion-chevron {
+    font-size: 12px;
+    transition: transform 0.2s ease;
+  }
+
+  .accordion-item.open .accordion-chevron {
+    transform: rotate(180deg);
+  }
+
+  .accordion-panel {
+    display: none;
+    background-color: var(--bg-fold);
+    padding: 4px 16px;
+    text-align: left;
+  }
+
+  .accordion-item.open .accordion-panel {
+    display: block;
+  }
+
+  .account-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 13px 0;
+  }
+
+  .account-row + .account-row {
+    border-top: 1px solid rgba(114, 24, 25, 0.14);
+  }
+
+  .account-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .account-role {
+    font-size: 12px;
+    color: var(--ink-dark-soft);
+    margin-bottom: 2px;
+  }
+
+  .account-line {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-dark);
+    white-space: nowrap;
+    overflow-x: auto;
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  .copy-btn {
+    flex-shrink: 0;
+    min-width: 52px;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: 4px;
+    border: 1px solid rgba(114, 24, 25, 0.35);
+    background: #FFFFFF;
+    color: var(--burgundy);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .copy-btn:active {
+    background: rgba(114, 24, 25, 0.08);
+  }
+
+  /* 6. Guest Book */
+  .guestbook-section {
+    padding: 48px 24px 36px;
+    text-align: center;
+  }
+
+  .gb-title {
+    font-size: 30px;
+  }
+
+  .gb-subtitle {
+    font-size: 13px;
+    color: var(--cream-soft);
+    margin-top: 8px;
+  }
+
+  .gb-slider {
+    margin: 22px -24px 20px;
+    padding: 4px 24px 10px;
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    text-align: left;
+  }
+
+  .gb-slider::-webkit-scrollbar {
+    display: none;
+  }
+
+  .gb-slide-card {
+    flex: 0 0 74%;
+    max-width: 280px;
+    scroll-snap-align: start;
+    padding: 14px 12px;
+    background: rgba(247, 242, 229, 0.06);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    border-radius: 2px;
+  }
+
+  .gb-slide-msg {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--cream);
+    white-space: pre-wrap;
+    word-break: break-word;
+    min-height: 44px;
+  }
+
+  .gb-slide-foot {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: var(--cream-soft);
+  }
+
+  .gb-del-btn {
+    background: none;
+    border: none;
+    color: var(--cream-soft);
+    font-size: 12px;
+    cursor: pointer;
+    padding: 2px 4px;
+  }
+
+  .gb-del-confirm {
+    margin-top: 8px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .gb-del-input {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 8px;
+    font-size: 12px;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--ink-dark);
+  }
+
+  .gb-del-ok,
+  .gb-del-cancel {
+    padding: 5px 9px;
+    font-size: 11.5px;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+  }
+
+  .gb-del-ok {
+    background: var(--burgundy);
+    color: #FFFFFF;
+  }
+
+  .gb-del-cancel {
+    background: rgba(239, 234, 224, 0.22);
+    color: var(--cream);
+  }
+
+  .gb-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: left;
+  }
+
+  .gb-input,
+  .gb-textarea {
+    width: 100%;
+    background: rgba(247, 242, 229, 0.08);
+    border: 1px solid rgba(239, 234, 224, 0.22);
+    border-radius: 3px;
+    padding: 11px 12px;
+    font-family: inherit;
+    font-size: 13.5px;
+    color: var(--cream);
+    outline: none;
+  }
+
+  .gb-input::placeholder,
+  .gb-textarea::placeholder {
+    color: rgba(200, 190, 176, 0.72);
+  }
+
+  .gb-input:focus,
+  .gb-textarea:focus {
+    border-color: rgba(239, 234, 224, 0.55);
+    background: rgba(247, 242, 229, 0.12);
+  }
+
+  .gb-textarea {
+    min-height: 92px;
+    resize: vertical;
+  }
+
+  .gb-submit {
+    margin: 10px auto 0;
+    min-width: 136px;
+    min-height: 44px;
+    padding: 0 24px;
+    border: 1px solid rgba(239, 234, 224, 0.35);
+    border-radius: 22px;
+    background-color: rgba(247, 242, 229, 0.12);
+    color: var(--cream);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .gb-submit:active {
+    background-color: rgba(247, 242, 229, 0.24);
+  }
+
+  /* 7. Ending Save the Date Fabric Tag */
+  .ending-section {
+    padding: 52px 24px 36px;
+    text-align: center;
+  }
+
+  /* 8. SHARE (가장 하단) */
+  .share-section {
+    padding: 20px 24px 28px;
+    text-align: center;
+  }
+
+  .share-title {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    color: var(--cream-soft);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .share-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 28px;
+  }
+
+  .share-btn {
+    background: none;
+    border: none;
+    color: var(--cream);
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .share-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(239, 234, 224, 0.24);
+    background: rgba(247, 242, 229, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease;
+  }
+
+  .share-btn:active .share-badge {
+    background: rgba(247, 242, 229, 0.2);
+  }
+
+  .share-badge svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+
+  .share-label {
+    font-size: 11.5px;
+    color: var(--cream-soft);
+    letter-spacing: 0.02em;
+  }
+
+  .fabric-tag {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 236px;
+    height: 62px;
+    margin: 0 auto;
+  }
+
+  .fabric-tag svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.28));
+  }
+
+  .fabric-tag-text {
+    position: relative;
+    z-index: 1;
+    font-family: 'Cormorant Garamond', 'Instrument Serif', Georgia, serif;
+    font-style: italic;
+    font-size: 23px;
+    font-weight: 500;
+    color: #3A342E;
+    letter-spacing: 0.02em;
+  }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(247, 242, 229, 0.96);
+    color: var(--ink-dark);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 100;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+<main class="page-shell">
+
+  <!-- 1. 첫 번째 화면: 2번 화면(Jongmin & Jeongah) 한 줄씩 천천히 등장 -->
+  <section class="hero-intro" aria-label="Jongmin &amp; Jeongah February 27, 2027">
+    <div class="hero-lettering-stack">
+      <img class="hero-line l1" src="assets/line1_jongmin.png" alt="Jongmin">
+      <img class="hero-line l2" src="assets/line2_amp.png" alt="&amp;">
+      <img class="hero-line l3" src="assets/line3_jeongah.png" alt="Jeongah">
+      <img class="hero-line l4" src="assets/line4_bar.png" alt="">
+      <img class="hero-line l5" src="assets/line5_date.png" alt="FEBRUARY 27, 2027">
+    </div>
+  </section>
+
+  <!-- 2. 두 번째 화면: 첨부된 1번 이미지 -->
+  <div class="cover1-wrap">
+    <img class="cover-img" src="assets/cover1.jpg" alt="WEDDING DAY. jongmin &amp; jeongah">
+  </div>
+
+  <!-- 2-2. 여백 + All my tomorrows, With you + INVITATION -->
+  <section class="invitation-section" id="sec-invitation">
+    <p class="script-poem">
+      All my tomorrows,<br>
+      With you
+    </p>
+
+    <div class="family-block">
+      <div>서정현 · 이준화<span class="rel">의 아들</span>서종민</div>
+      <div>박명숙<span class="rel">의 딸</span>류정아</div>
+    </div>
+
+    <div class="invite-label">INVITATION</div>
+    <p class="invite-prose">
+      이 사람과 함께 있으면 어떤 시기도 침몰하지 않고<br>
+      이겨낼 수 있겠다는 확신이 생겼습니다.<br>
+      한결같은 모습으로 서로를 지키며 살아가겠습니다.<br>
+      저희 새로운 여정의 시작을 축복해 주세요.
+    </p>
+  </section>
+
+  <!-- 3. Save the Date + D-day + 2027년 2월 달력 -->
+  <section class="date-section" id="sec-date">
+    <div class="save-label">SAVE THE DATE</div>
+    <div class="dday-value" id="dday-text">D-00</div>
+
+    <h2 class="calendar-month-title">FEBRUARY, 2027</h2>
+    <div class="calendar-grid" id="feb-calendar"></div>
+
+    <p class="date-caption">2027. 02. 27 · SAT · 3:30 PM</p>
+    <p class="date-venue-sub">더누벨 컨벤션 3층 가드니아홀</p>
+  </section>
+
+  <!-- 4. Location -->
+  <section class="location-section" id="sec-location">
+    <h2 class="serif-title location-heading">Location</h2>
+
+    <div class="hairline"></div>
+    <div class="loc-block">
+      <div class="loc-label">ADDRESS</div>
+      <div class="address-lines">
+        <div>더누벨컨벤션</div>
+        <div>경상북도 포항시 남구 희망대로 805</div>
+        <div>3층 가드니아홀</div>
+      </div>
+    </div>
+
+    <div class="hairline"></div>
+    <div class="loc-block">
+      <div class="loc-label-row">
+        <span class="loc-label">MAP</span>
+        <div class="map-text-links">
+          <a href="https://map.naver.com/p/search/%EB%8D%94%EB%88%84%EB%B2%A8%EC%BB%A8%EB%B2%A4%EC%85%98%20%ED%8F%AC%ED%95%AD" target="_blank" rel="noopener noreferrer">네이버</a>
+          <span>·</span>
+          <a href="https://map.kakao.com/link/map/%EB%8D%94%EB%88%84%EB%B2%A8%EC%BB%A8%EB%B2%A4%EC%85%98,36.0099326,129.360881" target="_blank" rel="noopener noreferrer">카카오</a>
+          <span>·</span>
+          <a href="https://maps.google.com/?cid=12771453197899165216&amp;g_mp=Cidnb29nbGUubWFwcy5wbGFjZXMudjEuUGxhY2VzLlNlYXJjaFRleHQQAhgEIAA" target="_blank" rel="noopener noreferrer">구글</a>
+        </div>
+      </div>
+      <div class="map-embed-wrap">
+        <iframe
+          src="https://maps.google.com/maps?q=36.009933,129.360881&z=16&output=embed"
+          title="더누벨컨벤션 위치 지도"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
+
+    <div class="hairline"></div>
+    <div class="loc-block">
+      <div class="loc-label">ACCESS</div>
+      <div class="access-group">
+        <div class="access-title">주차</div>
+        <div class="access-detail">종합운동장 주차장 이용 가능</div>
+      </div>
+      <div class="access-group">
+        <div class="access-title">버스</div>
+        <div class="access-detail">
+          종합운동장 정류장 (도보 2분) : 305, 900<br>
+          남구청(야구장) 정류장 (도보 2분) : 305, 900
+        </div>
+      </div>
+    </div>
+    <div class="hairline"></div>
+  </section>
+
+  <!-- 5. GIFT -->
+  <section class="gift-section" id="sec-gift">
+    <h2 class="serif-title gift-title">Gift</h2>
+    <p class="gift-subtitle">마음 전하실 곳</p>
+
+    <p class="gift-desc">
+      참석이 어려우신 분들을 위해 조심스럽게 안내드립니다.<br>
+      보내주시는 따뜻한 마음, 감사히 간직하겠습니다.
+    </p>
+
+    <div class="accordion-group" id="accounts-accordion"></div>
+  </section>
+
+  <!-- 6. Guest Book -->
+  <section class="guestbook-section" id="sec-guestbook">
+    <h2 class="serif-title-bold gb-title">Guest Book</h2>
+    <p class="gb-subtitle">축하의 마음을 글로 전해주세요.</p>
+
+    <div class="gb-slider" id="gb-slider"></div>
+
+    <form class="gb-form" id="gb-form">
+      <input class="gb-input" id="gb-name" type="text" placeholder="성함" maxlength="20" required>
+      <input class="gb-input" id="gb-pw" type="password" placeholder="삭제 비밀번호 (4자 이상)" minlength="4" maxlength="20" required>
+      <textarea class="gb-textarea" id="gb-msg" placeholder="축하 메세지" maxlength="500" required></textarea>
+      <div style="text-align: center;">
+        <button class="gb-submit" type="submit">축하 남기기</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 7. 마지막 Save the Date 패브릭 태그 -->
+  <section class="ending-section" id="sec-ending">
+    <div class="fabric-tag" aria-label="Save the Date">
+      <svg viewBox="0 0 240 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="236" height="60" rx="2" fill="#E3DACB" stroke="#C8BDAA" stroke-width="1"/>
+        <rect x="6" y="6" width="228" height="52" rx="1" fill="none" stroke="#CEC4B3" stroke-width="0.7"/>
+        <circle cx="11" cy="11" r="2.1" fill="#8C8377"/>
+        <circle cx="229" cy="11" r="2.1" fill="#8C8377"/>
+        <circle cx="11" cy="53" r="2.1" fill="#8C8377"/>
+        <circle cx="229" cy="53" r="2.1" fill="#8C8377"/>
+      </svg>
+      <span class="fabric-tag-text">Save the Date</span>
+    </div>
+  </section>
+
+  <!-- 8. SHARE (가장 하단) -->
+  <section class="share-section" id="sec-share">
+    <div class="share-title">SHARE</div>
+    <div class="share-row">
+      <button type="button" class="share-btn" id="btn-share-kakao">
+        <span class="share-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 4C7.03 4 3 7.13 3 11C3 13.45 4.62 15.61 7.08 16.86L6.06 20.55C5.98 20.84 6.31 21.08 6.57 20.91L10.89 18.02C11.25 18.06 11.62 18.08 12 18.08C16.97 18.08 21 14.95 21 11.08C21 7.21 16.97 4 12 4Z" stroke="#EFEAE0" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="share-label">카카오</span>
+      </button>
+
+      <button type="button" class="share-btn" id="btn-share-copy">
+        <span class="share-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.2 4.72" stroke="#EFEAE0" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 1 0 7.07 7.07l1.62-1.62" stroke="#EFEAE0" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="share-label">링크 복사</span>
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // =========================================================
+  // 계좌 정보 (추후 은행명 / 계좌번호 / 예금주만 수정해 주세요)
+  // =========================================================
+  const ACCOUNTS = [
+    {
+      side: '신랑 측 계좌번호',
+      items: [
+        { role: '신랑 서종민', bank: '은행명 입력', number: '000-0000-0000-00', holder: '서종민' },
+        { role: '혼주 서정현', bank: '은행명 입력', number: '000-0000-0000-00', holder: '서정현' },
+        { role: '혼주 이준화', bank: '은행명 입력', number: '000-0000-0000-00', holder: '이준화' }
+      ]
+    },
+    {
+      side: '신부 측 계좌번호',
+      items: [
+        { role: '신부 류정아', bank: '은행명 입력', number: '000-0000-0000-00', holder: '류정아' },
+        { role: '혼주 박명숙', bank: '은행명 입력', number: '000-0000-0000-00', holder: '박명숙' }
+      ]
+    }
+  ];
+
+  // =========================================================
+  // 실시간 D-day (2027-02-27 KST)
+  // =========================================================
+  function updateDday() {
+    const now = new Date();
+    const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+    const kstNow = new Date(utcMs + 9 * 3600000);
+    const todayStart = Date.UTC(kstNow.getFullYear(), kstNow.getMonth(), kstNow.getDate());
+    const weddingStart = Date.UTC(2027, 1, 27);
+    const diffDays = Math.round((weddingStart - todayStart) / 86400000);
+
+    const el = document.getElementById('dday-text');
+    if (diffDays > 0) el.textContent = 'D-' + diffDays;
+    else if (diffDays === 0) el.textContent = 'D-Day';
+    else el.textContent = 'D+' + Math.abs(diffDays);
+  }
+
+  // =========================================================
+  // 2027년 2월 달력 (일~토 7열, 27일 #721819 하트)
+  // =========================================================
+  function renderCalendar() {
+    const grid = document.getElementById('feb-calendar');
+    const heads = [
+      { label: 'S', cls: 'sun' },
+      { label: 'M', cls: '' },
+      { label: 'T', cls: '' },
+      { label: 'W', cls: '' },
+      { label: 'T', cls: '' },
+      { label: 'F', cls: '' },
+      { label: 'S', cls: 'sat' }
+    ];
+
+    heads.forEach(h => {
+      const div = document.createElement('div');
+      div.className = 'cal-head' + (h.cls ? ' ' + h.cls : '');
+      div.textContent = h.label;
+      grid.appendChild(div);
+    });
+
+    const firstDayIdx = new Date(2027, 1, 1).getDay();
+    for (let i = 0; i < firstDayIdx; i++) {
+      const empty = document.createElement('div');
+      empty.className = 'cal-cell';
+      grid.appendChild(empty);
+    }
+
+    for (let d = 1; d <= 28; d++) {
+      const cell = document.createElement('div');
+      if (d === 27) {
+        cell.className = 'cal-heart-day';
+        cell.setAttribute('aria-label', '2월 27일 예식일');
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('viewBox', '0 0 32 30');
+        const path = document.createElementNS(svgNS, 'path');
+        path.setAttribute('d', 'M16 28.2C16 28.2 3 19.8 3 10.6C3 6.2 6.4 3 10.5 3C13 3 15.1 4.2 16 6C16.9 4.2 19 3 21.5 3C25.6 3 29 6.2 29 10.6C29 19.8 16 28.2 16 28.2Z');
+        path.setAttribute('fill', '#721819');
+        path.setAttribute('stroke', 'rgba(239, 234, 224, 0.45)');
+        path.setAttribute('stroke-width', '0.9');
+        svg.appendChild(path);
+
+        const num = document.createElement('span');
+        num.className = 'cal-heart-num';
+        num.textContent = '27';
+
+        cell.appendChild(svg);
+        cell.appendChild(num);
+      } else {
+        cell.className = 'cal-cell';
+        cell.textContent = String(d);
+      }
+      grid.appendChild(cell);
+    }
+  }
+
+  // =========================================================
+  // 계좌 아코디언 + 복사
+  // =========================================================
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  function copyAccount(numberText) {
+    const ta = document.createElement('textarea');
+    ta.value = numberText;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, numberText.length);
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    if (ok) showToast('계좌번호가 복사되었어요');
+    else showToast('계좌번호를 길게 눌러 복사해 주세요');
+  }
+
+  function renderAccounts() {
+    const container = document.getElementById('accounts-accordion');
+    ACCOUNTS.forEach((group) => {
+      const item = document.createElement('div');
+      item.className = 'accordion-item';
+
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'accordion-trigger';
+
+      const labelSpan = document.createElement('span');
+      labelSpan.textContent = group.side;
+      const chev = document.createElement('span');
+      chev.className = 'accordion-chevron';
+      chev.textContent = '▾';
+
+      trigger.appendChild(labelSpan);
+      trigger.appendChild(chev);
+      trigger.addEventListener('click', () => item.classList.toggle('open'));
+
+      const panel = document.createElement('div');
+      panel.className = 'accordion-panel';
+
+      group.items.forEach((acc) => {
+        const row = document.createElement('div');
+        row.className = 'account-row';
+
+        const info = document.createElement('div');
+        info.className = 'account-info';
+
+        const role = document.createElement('div');
+        role.className = 'account-role';
+        role.textContent = acc.role;
+
+        const line = document.createElement('div');
+        line.className = 'account-line';
+        line.textContent = `${acc.bank} ${acc.number} (${acc.holder})`;
+
+        info.appendChild(role);
+        info.appendChild(line);
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'copy-btn';
+        copyBtn.textContent = '복사';
+        copyBtn.addEventListener('click', () => copyAccount(acc.number));
+
+        row.appendChild(info);
+        row.appendChild(copyBtn);
+        panel.appendChild(row);
+      });
+
+      item.appendChild(trigger);
+      item.appendChild(panel);
+      container.appendChild(item);
+    });
+  }
+
+  // =========================================================
+  // 게스트북 방명록 (가로 슬라이드)
+  // =========================================================
+  const GB_PREFIX = 'guestbook:';
+
+  function loadGuestbookEntries() {
+    const entries = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(GB_PREFIX)) {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(k));
+          if (parsed && parsed.id) entries.push(parsed);
+        } catch (_) {}
+      }
+    }
+    entries.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    return entries;
+  }
+
+  function renderGuestbook() {
+    const slider = document.getElementById('gb-slider');
+    slider.textContent = '';
+    const entries = loadGuestbookEntries();
+
+    if (entries.length === 0) {
+      const card = document.createElement('div');
+      card.className = 'gb-slide-card';
+      card.style.flex = '1 1 100%';
+      card.style.maxWidth = '100%';
+      card.style.textAlign = 'center';
+
+      const msg = document.createElement('div');
+      msg.className = 'gb-slide-msg';
+      msg.style.minHeight = 'auto';
+      msg.style.color = 'var(--cream-soft)';
+      msg.textContent = '아직 등록된 축하 글이 없어요. 첫 번째 축하 메시지를 남겨주세요.';
+
+      card.appendChild(msg);
+      slider.appendChild(card);
+      return;
+    }
+
+    entries.forEach((entry) => {
+      const card = document.createElement('div');
+      card.className = 'gb-slide-card';
+
+      const msg = document.createElement('div');
+      msg.className = 'gb-slide-msg';
+      msg.textContent = entry.message;
+
+      const foot = document.createElement('div');
+      foot.className = 'gb-slide-foot';
+
+      const meta = document.createElement('span');
+      meta.textContent = `${entry.name} · ${entry.dateLabel || ''}`;
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'gb-del-btn';
+      delBtn.textContent = '×';
+      delBtn.setAttribute('aria-label', '삭제');
+
+      foot.appendChild(meta);
+      foot.appendChild(delBtn);
+
+      card.appendChild(msg);
+      card.appendChild(foot);
+
+      delBtn.addEventListener('click', () => {
+        if (card.querySelector('.gb-del-confirm')) return;
+        const box = document.createElement('div');
+        box.className = 'gb-del-confirm';
+
+        const pwInput = document.createElement('input');
+        pwInput.type = 'password';
+        pwInput.className = 'gb-del-input';
+        pwInput.placeholder = '비밀번호';
+
+        const okBtn = document.createElement('button');
+        okBtn.type = 'button';
+        okBtn.className = 'gb-del-ok';
+        okBtn.textContent = '삭제';
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.type = 'button';
+        cancelBtn.className = 'gb-del-cancel';
+        cancelBtn.textContent = '취소';
+
+        okBtn.addEventListener('click', () => {
+          if (pwInput.value === entry.password) {
+            localStorage.removeItem(GB_PREFIX + entry.id);
+            showToast('방명록 글이 삭제되었어요');
+            renderGuestbook();
+          } else {
+            showToast('비밀번호가 일치하지 않아요');
+          }
+        });
+
+        cancelBtn.addEventListener('click', () => box.remove());
+
+        box.appendChild(pwInput);
+        box.appendChild(okBtn);
+        box.appendChild(cancelBtn);
+        card.appendChild(box);
+      });
+
+      slider.appendChild(card);
+    });
+  }
+
+  function setupGuestbookForm() {
+    const form = document.getElementById('gb-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameEl = document.getElementById('gb-name');
+      const pwEl = document.getElementById('gb-pw');
+      const msgEl = document.getElementById('gb-msg');
+
+      const name = nameEl.value.trim();
+      const pw = pwEl.value;
+      const message = msgEl.value.trim();
+      if (!name || pw.length < 4 || !message) return;
+
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      const id = String(now.getTime()) + '_' + Math.random().toString(36).slice(2, 6);
+
+      const entry = {
+        id,
+        name,
+        password: pw,
+        message,
+        createdAt: now.getTime(),
+        dateLabel: `${y}.${m}.${d}`
+      };
+
+      localStorage.setItem(GB_PREFIX + id, JSON.stringify(entry));
+      nameEl.value = '';
+      pwEl.value = '';
+      msgEl.value = '';
+      showToast('축하 메시지가 등록되었어요');
+      renderGuestbook();
+    });
+  }
+
+  function copyText(text, successMsg) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    if (ok) showToast(successMsg);
+    else showToast('주소를 길게 눌러 복사해 주세요');
+  }
+
+  function setupShareButtons() {
+    const shareTitle = '서종민 ♥ 류정아 결혼합니다';
+    const shareText = '2027년 2월 27일 (토) 오후 3시 30분\n더누벨 컨벤션 3층 가드니아홀';
+
+    document.getElementById('btn-share-kakao').addEventListener('click', async () => {
+      const currentUrl = window.location.href;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: shareTitle, text: shareText, url: currentUrl });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      copyText(currentUrl, '링크가 복사되었어요. 카카오톡에 붙여넣어 공유해 주세요');
+    });
+
+    document.getElementById('btn-share-copy').addEventListener('click', () => {
+      copyText(window.location.href, '청첩장 링크가 복사되었어요');
+    });
+  }
+
+  updateDday();
+  renderCalendar();
+  renderAccounts();
+  renderGuestbook();
+  setupGuestbookForm();
+  setupShareButtons();
+</script>
+</body>
+</html>
