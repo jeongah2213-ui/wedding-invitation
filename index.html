@@ -37,6 +37,22 @@
     font-display: swap;
   }
 
+  @font-face {
+    font-family: 'Courier Prime';
+    src: url('fonts/CourierPrime-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: 'Courier Prime';
+    src: url('fonts/CourierPrime-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
   :root {
     --bg-brown: #3D3026;
     --bg-fold: #F7F2E5;
@@ -227,10 +243,10 @@
   }
 
   .invite-label {
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.24em;
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.22em;
     color: var(--cream-soft);
     text-transform: uppercase;
     margin-bottom: 24px;
@@ -245,52 +261,54 @@
     word-break: keep-all;
   }
 
-  /* Editorial Serif Headings */
+  /* Typewriter English Headings */
   .serif-title {
-    font-family: 'Instrument Serif', 'Cormorant Garamond', Georgia, serif;
+    font-family: 'Courier Prime', monospace;
     font-weight: 400;
-    letter-spacing: -0.01em;
-    line-height: 1.1;
+    font-size: 25px;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
     color: var(--cream);
   }
 
   .serif-title-bold {
-    font-family: 'Cormorant Garamond', 'Instrument Serif', Georgia, serif;
+    font-family: 'Courier Prime', monospace;
     font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.1;
+    font-size: 24px;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
     color: var(--cream);
   }
 
-  /* 3. Save the Date + D-day + Calendar (모두 Save the Date와 같은 폰트 + 작은 디데이) */
+  /* 3. Save the Date + D-day + Calendar (타자기 폰트 통일) */
   .date-section {
     padding: 44px 24px 52px;
     text-align: center;
   }
 
   .save-label {
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 11px;
-    font-weight: 500;
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    font-weight: 400;
     letter-spacing: 0.2em;
     color: var(--cream-soft);
     text-transform: uppercase;
   }
 
   .dday-value {
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Courier Prime', monospace;
     font-size: 15px;
-    font-weight: 500;
+    font-weight: 400;
     color: var(--cream);
     margin-top: 6px;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.14em;
   }
 
   .calendar-month-title {
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Courier Prime', monospace;
     font-size: 15px;
-    font-weight: 500;
-    letter-spacing: 0.16em;
+    font-weight: 400;
+    letter-spacing: 0.14em;
     color: var(--cream);
     margin: 28px 0 18px;
     text-transform: uppercase;
@@ -308,8 +326,9 @@
   }
 
   .cal-head {
-    font-size: 11px;
-    font-weight: 500;
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    font-weight: 400;
     color: var(--cream-soft);
     padding-bottom: 6px;
   }
@@ -361,8 +380,9 @@
 
   .date-caption {
     margin-top: 26px;
+    font-family: 'Courier Prime', monospace;
     font-size: 12.5px;
-    font-weight: 500;
+    font-weight: 400;
     letter-spacing: 0.08em;
     color: var(--cream);
   }
@@ -403,9 +423,10 @@
   }
 
   .loc-label {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
     color: var(--cream);
     text-transform: uppercase;
     margin-bottom: 12px;
@@ -765,19 +786,71 @@
     background-color: rgba(247, 242, 229, 0.24);
   }
 
-  /* 7. Ending Save the Date Lace Heart */
+  /* 7. Ending Save the Date Lace Heart + Tap Counter */
   .ending-section {
     padding: 52px 24px 36px;
     text-align: center;
   }
 
-  .heart-ending-img {
+  .heart-tap-stage {
+    position: relative;
+    display: inline-block;
     width: 250px;
     max-width: 72%;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  .heart-ending-img {
+    width: 100%;
     height: auto;
     display: block;
-    margin: 0 auto;
     filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .heart-tap-stage.pop .heart-ending-img {
+    transform: scale(1.045);
+  }
+
+  .floating-heart {
+    position: absolute;
+    pointer-events: none;
+    width: 22px;
+    height: 22px;
+    z-index: 10;
+    animation: floatHeartUp 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes floatHeartUp {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, 0) scale(0.55);
+    }
+    18% {
+      opacity: 0.96;
+      transform: translate(-50%, -18px) scale(1.05);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(calc(-50% + var(--drift, 0px)), -120px) scale(0.92);
+    }
+  }
+
+  .heart-guide-text {
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--cream-soft);
+    letter-spacing: 0.01em;
+  }
+
+  .heart-count-badge {
+    margin-top: 6px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 14px;
+    color: var(--cream);
+    letter-spacing: 0.06em;
   }
 
   /* 8. SHARE (가장 하단) */
@@ -787,10 +860,10 @@
   }
 
   .share-title {
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.22em;
+    font-family: 'Courier Prime', monospace;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
     color: var(--cream-soft);
     text-transform: uppercase;
     margin-bottom: 20px;
@@ -1047,9 +1120,13 @@
     </form>
   </section>
 
-  <!-- 7. 마지막 Save the Date 하트 레이스 자수 -->
+  <!-- 7. 마지막 Save the Date 하트 레이스 자수 + 클릭 하트 카운터 -->
   <section class="ending-section reveal" id="sec-ending">
-    <img class="heart-ending-img" src="assets/heart-save-the-date.png" alt="Save the Date">
+    <div class="heart-tap-stage" id="heart-tap-stage" role="button" tabindex="0" aria-label="하트를 눌러 축하해 주세요">
+      <img class="heart-ending-img" src="assets/heart-save-the-date.png" alt="Save the Date">
+    </div>
+    <p class="heart-guide-text">하트를 눌러 축하해주세요. ♥</p>
+    <div class="heart-count-badge" id="heart-count-display">♥ 0</div>
   </section>
 
   <!-- 8. SHARE (가장 하단) -->
@@ -1523,6 +1600,73 @@
     els.forEach(el => io.observe(el));
   }
 
+  function setupHeartCounter() {
+    const stage = document.getElementById('heart-tap-stage');
+    const display = document.getElementById('heart-count-display');
+    const KEY = 'wedding:heartCount';
+
+    let count = parseInt(localStorage.getItem(KEY) || '0', 10);
+    if (Number.isNaN(count) || count < 0) count = 0;
+    display.textContent = '♥ ' + count;
+
+    function spawnWhiteHeart(clientX, clientY) {
+      const rect = stage.getBoundingClientRect();
+      let leftPx = rect.width / 2;
+      let topPx = rect.height * 0.42;
+
+      if (typeof clientX === 'number' && typeof clientY === 'number' && clientX > 0 && clientY > 0) {
+        leftPx = Math.max(20, Math.min(rect.width - 20, clientX - rect.left));
+        topPx = Math.max(20, Math.min(rect.height - 20, clientY - rect.top));
+      }
+
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('class', 'floating-heart');
+      svg.style.left = leftPx + 'px';
+      svg.style.top = topPx + 'px';
+      const drift = Math.round((Math.random() - 0.5) * 34);
+      svg.style.setProperty('--drift', drift + 'px');
+
+      const path = document.createElementNS(svgNS, 'path');
+      path.setAttribute('d', 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+      path.setAttribute('fill', '#FFFFFF');
+      svg.appendChild(path);
+
+      stage.appendChild(svg);
+      setTimeout(() => svg.remove(), 1400);
+    }
+
+    function onTap(e) {
+      count += 1;
+      localStorage.setItem(KEY, String(count));
+      display.textContent = '♥ ' + count;
+
+      stage.classList.remove('pop');
+      void stage.offsetWidth;
+      stage.classList.add('pop');
+      setTimeout(() => stage.classList.remove('pop'), 180);
+
+      let cx, cy;
+      if (e && e.touches && e.touches[0]) {
+        cx = e.touches[0].clientX;
+        cy = e.touches[0].clientY;
+      } else if (e) {
+        cx = e.clientX;
+        cy = e.clientY;
+      }
+      spawnWhiteHeart(cx, cy);
+    }
+
+    stage.addEventListener('click', onTap);
+    stage.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        onTap(null);
+      }
+    });
+  }
+
   updateDday();
   renderCalendar();
   renderAccounts();
@@ -1531,6 +1675,7 @@
   setupShareButtons();
   setupBgm();
   setupScrollReveal();
+  setupHeartCounter();
 </script>
 </body>
 </html>
